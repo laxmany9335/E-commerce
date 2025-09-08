@@ -80,7 +80,7 @@ export function signUp(
 }
 
 // ---------------- LOGIN ----------------
-export function login(email, password, navigate) {
+export function login({email, password, navigate}) {
   return async (dispatch) => {
     const toastId = toast.loading("Logging in...");
     dispatch(setLoading(true));

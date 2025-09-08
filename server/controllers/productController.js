@@ -127,6 +127,14 @@ const getProduct = async (req, res, next) => {
 // Create product (admin only)
 const createProduct = async (req, res, next) => {
   try {
+    const {title, price, description, category, image} = req.body;
+    console.log(title, price, description, category, image);
+    if(!title || !price || !description || !category || !image){
+      return res.status(400).json({
+        success: false,
+        error: { message: 'All fields are required' }
+      });
+    }
     const product = await Product.create(req.body);
     
     res.status(201).json({

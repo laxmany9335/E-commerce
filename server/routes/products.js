@@ -16,7 +16,7 @@ const {
 // @route   GET /api/products
 // @desc    Get all products with filters
 // @access  Public
-router.get('/', getProducts);
+router.get('/get', getProducts);
 
 // @route   GET /api/products/:id
 // @desc    Get single product
@@ -26,7 +26,8 @@ router.get('/:id', getProduct);
 // @route   POST /api/products
 // @desc    Create product (admin only)
 // @access  Private/Admin
-router.post('/', auth, admin, productValidation, handleValidationErrors, createProduct);
+router.post('/add', auth, productValidation, handleValidationErrors, createProduct);
+
 
 // @route   PUT /api/products/:id
 // @desc    Update product (admin only)

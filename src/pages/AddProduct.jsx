@@ -1,6 +1,9 @@
 // AddProduct.jsx
-import React, { useState } from 'react';
+import React, { use, useState } from 'react';
 import { Plus, Package, DollarSign, Image, Tag, Star, Hash } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { addProduct } from '../services/operations/addProduct';
+import { useDispatch, useSelector } from 'react-redux';
 
 const AddProduct = () => {
   const [formData, setFormData] = useState({
@@ -17,7 +20,9 @@ const AddProduct = () => {
 
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState({ type: '', text: '' });
-
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const {token} = useSelector((state) => state.auth);
   const categories = [
     "men's clothing",
     "women's clothing", 
@@ -89,37 +94,9 @@ const AddProduct = () => {
 
       console.log('Sending data:', productData);
 
-      const response = await fetch('http://localhost:5000/api/products', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          //token here if needed
-          'Authorization': `Bearer ${localStorage.getItem('token')}`
-        },
-        body: JSON.stringify(productData)
-      });
+      const response = await dispatch(addProduct(productData, navigate, token));
 
-      const result = await response.json();
-      console.log('Response:', result);
-
-      if (response.ok) {
-        setMessage({ type: 'success', text: 'Product added successfully! 🎉' });
-        
-        // Reset form
-        setFormData({
-          title: '',
-          price: '',
-          description: '',
-          category: '',
-          image: '',
-          rating: {
-            rate: '',
-            count: ''
-          }
-        });
-      } else {
-        setMessage({ type: 'error', text: result.message || 'Failed to add product' });
-      }
+     console.log('API Response:', response);
     } catch (error) {
       console.error('Error:', error);
       setMessage({ type: 'error', text: 'Network error: Could not connect to server. Make sure backend is running on http://localhost:5000' });

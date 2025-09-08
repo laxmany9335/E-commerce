@@ -17,6 +17,7 @@ const app = express();
 // Middlewares
 app.use(cors({
   origin: [
+   "https://e-commerce-five-theta-62.vercel.app/login",
     "http://localhost:3000"
   ],
   credentials: true

@@ -38,8 +38,8 @@ function SignupForm() {
   const handleOnSubmit = (e) => {
     e.preventDefault()
 
-    if (password !== confirmPassword) {
-      toast.error("Passwords Do Not Match")
+    if (password !== confirmPassword || password.length < 6) {
+      toast.error("Passwords Do Not Match or Password is less than 6 characters")
       return ;
     }
     const signupData = {
